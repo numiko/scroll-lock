@@ -24,8 +24,7 @@
     "test:coverage": "vitest --coverage",
     "test:ci": "vitest --run --reporter junit --outputFile ./reports/results.xml --coverage.enabled --coverage.include lib --coverage.reporter=html --coverage.reportsDirectory ./reports/",
     "generate-docs": "typedoc lib/ScrollLock.ts",
-    "deploy-docs": "netlify deploy --dir=docs --site=038411fb-2574-4e29-91ab-fb24adb57dc3 --alias=v$(node -p \"require('./package.json').version\") && netlify deploy --dir=docs --site=038411fb-2574-4e29-91ab-fb24adb57dc3 --prod",
-    "release": "echo 'Releasing package. Ensure the module is linked to the Netlify project using `netlify link`.'; release-it release"
+    "release": "release-it"
   },
   "main": "./dist/ScrollLock.umd.js",
   "files": [
@@ -49,7 +48,6 @@
     "eslint": "^10.15.0",
     "globals": "^17.10.0",
     "happy-dom": "^21.0.4",
-    "netlify-cli": "^27.16.2",
     "release-it": "^21.0.2",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
@@ -85,8 +83,7 @@
       ],
       "after:bump": [
         "npm run generate-docs",
-        "npm run build",
-        "npm run deploy-docs"
+        "npm run build"
       ]
     }
   }
